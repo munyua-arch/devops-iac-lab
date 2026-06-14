@@ -1,0 +1,10 @@
+---
+- name: Configure webservers
+  hosts: webservers
+  become: true
+
+  roles:
+    - nginx
+    - fail2ban
+    - certbot
+    - docker

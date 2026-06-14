@@ -1,0 +1,26 @@
+---
+- name: Create multiple users
+  hosts: webservers
+  become: true
+
+  vars:
+    users:
+      - name: alice
+        role: developer
+      - name: dennis
+        role: devops
+      - name: steffon
+        role: data
+
+  tasks:
+    - name: Create multiple users
+      user:
+        name: "{{ item.name }}"
+        state: present
+        comment: "{{ item.role }}"
+      loop: "{{ users }}"
+
+    - name: Print user info
+      debug:
+        msg: "Created user {{ item.name }} with the {{ item.role }} role"
+      loop: "{{ users }}"

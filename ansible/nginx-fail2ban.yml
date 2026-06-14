@@ -1,0 +1,25 @@
+---
+- name: Install nginx & Fail2ban
+  hosts: webservers
+  become: true
+  vars_files:
+    - vars/main.yml
+
+  tasks:
+      - name: install packages
+        apt:
+          name: "{{ packages }}"
+          state: present
+          update_cache: yes
+
+      #start the nginx and fail2ban services using the service module
+      - name: Start nginx
+        service:
+          name: "{{ nginx_sevice }}"
+          state: started
+          enabled: yes
+      - name: Start fail2ban
+        service:
+          name: "{{ fail2ban_service }}"
+          state: started
+          enabled: yes

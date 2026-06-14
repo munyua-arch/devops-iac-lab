@@ -1,0 +1,6 @@
+---
+- packages:
+    - nginx
+    - fail2ban
+  nginx_sevice: nginx
+  fail2ban_service: fail2ban

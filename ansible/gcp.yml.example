@@ -1,0 +1,18 @@
+plugin: google.cloud.gcp_compute
+projects:
+  - YOUR_PROJECT_ID
+auth_kind: serviceaccount
+service_account_file: /path/to/your/gcp-creds.json
+zones:
+  - us-central1-a
+
+filters:
+  - status = RUNNING
+
+hostnames:
+  - name
+
+compose:
+  ansible_host: networkInterfaces[0].accessConfigs[0].natIP
+  ansible_user: "'your_username'"
+  ansible_ssh_private_key_file: "'/path/to/your/.ssh/id_ed25519'"

@@ -1,0 +1,14 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/fail2ban
+- name: Install fail2ban
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+  
+- name: Start fail2ban
+  service:
+    name: fail2ban
+    state: started
+    enabled: yes

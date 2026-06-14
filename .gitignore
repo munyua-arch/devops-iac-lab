@@ -1,0 +1,8 @@
+terraform/gcp-creds.json
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/.terraform/
+ansible/.vault_pass
+ansible/gcp.yml
+ansible/inventory.ini
+ansible/*.retry

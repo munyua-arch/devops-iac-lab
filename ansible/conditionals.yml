@@ -1,0 +1,23 @@
+---
+- name: Conditional installs
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Install Nginx on production
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+      when: inventory_hostname in groups['production']
+
+    - name: Install Apache on staging
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+      when: inventory_hostname in groups['staging']
+
+    - name: Print environment
+      debug:
+        msg: "This is a {{ 'production' if inventory_hostname in groups['production'] else 'staging' }} server"
