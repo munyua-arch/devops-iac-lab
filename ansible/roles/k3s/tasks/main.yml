@@ -1,0 +1,10 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for k3s
+- name: Install k3s on control plane
+  include_tasks: control_plane.yml
+  when: inventory_hostname in groups['k8s_control_plane']
+
+- name: Install k3s agent on worker
+  include_tasks: worker.yml
+  when: inventory_hostname in groups['k8s_worker']

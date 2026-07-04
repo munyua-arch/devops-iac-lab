@@ -8,7 +8,7 @@ terraform {
 }
 
 provider "google" {
-  credentials = file("gcp-creds.json")
+  credentials = file("devops-sre.json")
   project     = var.project_id
   region      = var.region
   zone        = var.zone

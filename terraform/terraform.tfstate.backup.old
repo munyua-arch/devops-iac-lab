@@ -1,0 +1,495 @@
+{
+  "version": 4,
+  "terraform_version": "1.9.8",
+  "serial": 61,
+  "lineage": "7485b837-ad31-3734-4940-4e787143e89a",
+  "outputs": {
+    "control_plane_ip": {
+      "value": "136.114.55.85",
+      "type": "string"
+    },
+    "worker_ip": {
+      "value": "35.224.198.33",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "google_compute_firewall",
+      "name": "allow_http",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "allow": [
+              {
+                "ports": [
+                  "80"
+                ],
+                "protocol": "tcp"
+              }
+            ],
+            "creation_timestamp": "2026-06-24T06:27:53.892-07:00",
+            "deny": [],
+            "description": "",
+            "destination_ranges": [],
+            "direction": "INGRESS",
+            "disabled": false,
+            "enable_logging": null,
+            "id": "projects/inlaid-particle-484210-h0/global/firewalls/allow-http",
+            "log_config": [],
+            "name": "allow-http",
+            "network": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/global/networks/default",
+            "priority": 1000,
+            "project": "inlaid-particle-484210-h0",
+            "self_link": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/global/firewalls/allow-http",
+            "source_ranges": [
+              "0.0.0.0/0"
+            ],
+            "source_service_accounts": [],
+            "source_tags": [],
+            "target_service_accounts": [],
+            "target_tags": [
+              "http-server"
+            ],
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_compute_firewall",
+      "name": "allow_k3s_api",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "allow": [
+              {
+                "ports": [
+                  "6443"
+                ],
+                "protocol": "tcp"
+              }
+            ],
+            "creation_timestamp": "2026-06-24T06:27:53.892-07:00",
+            "deny": [],
+            "description": "",
+            "destination_ranges": [],
+            "direction": "INGRESS",
+            "disabled": false,
+            "enable_logging": null,
+            "id": "projects/inlaid-particle-484210-h0/global/firewalls/allow-k3s-api",
+            "log_config": [],
+            "name": "allow-k3s-api",
+            "network": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/global/networks/default",
+            "priority": 1000,
+            "project": "inlaid-particle-484210-h0",
+            "self_link": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/global/firewalls/allow-k3s-api",
+            "source_ranges": [
+              "0.0.0.0/0"
+            ],
+            "source_service_accounts": [],
+            "source_tags": [],
+            "target_service_accounts": [],
+            "target_tags": [
+              "k3s-server"
+            ],
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_compute_firewall",
+      "name": "allow_ssh",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "allow": [
+              {
+                "ports": [
+                  "22"
+                ],
+                "protocol": "tcp"
+              }
+            ],
+            "creation_timestamp": "2026-06-24T06:27:53.903-07:00",
+            "deny": [],
+            "description": "",
+            "destination_ranges": [],
+            "direction": "INGRESS",
+            "disabled": false,
+            "enable_logging": null,
+            "id": "projects/inlaid-particle-484210-h0/global/firewalls/allow-ssh",
+            "log_config": [],
+            "name": "allow-ssh",
+            "network": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/global/networks/default",
+            "priority": 1000,
+            "project": "inlaid-particle-484210-h0",
+            "self_link": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/global/firewalls/allow-ssh",
+            "source_ranges": [
+              "0.0.0.0/0"
+            ],
+            "source_service_accounts": [],
+            "source_tags": [],
+            "target_service_accounts": [],
+            "target_tags": [
+              "ssh-server"
+            ],
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_compute_firewall",
+      "name": "nodeport",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "allow": [
+              {
+                "ports": [
+                  "30000-32767"
+                ],
+                "protocol": "tcp"
+              }
+            ],
+            "creation_timestamp": "2026-06-29T02:42:08.690-07:00",
+            "deny": [],
+            "description": "",
+            "destination_ranges": [],
+            "direction": "INGRESS",
+            "disabled": false,
+            "enable_logging": null,
+            "id": "projects/inlaid-particle-484210-h0/global/firewalls/allow-nodeport",
+            "log_config": [],
+            "name": "allow-nodeport",
+            "network": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/global/networks/default",
+            "priority": 1000,
+            "project": "inlaid-particle-484210-h0",
+            "self_link": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/global/firewalls/allow-nodeport",
+            "source_ranges": [
+              "0.0.0.0/0"
+            ],
+            "source_service_accounts": null,
+            "source_tags": null,
+            "target_service_accounts": null,
+            "target_tags": [
+              "http-server"
+            ],
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_compute_instance",
+      "name": "control_plane",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 6,
+          "attributes": {
+            "advanced_machine_features": [],
+            "allow_stopping_for_update": true,
+            "attached_disk": [],
+            "boot_disk": [
+              {
+                "auto_delete": true,
+                "device_name": "persistent-disk-0",
+                "disk_encryption_key_raw": "",
+                "disk_encryption_key_sha256": "",
+                "initialize_params": [
+                  {
+                    "enable_confidential_compute": false,
+                    "image": "https://www.googleapis.com/compute/v1/projects/ubuntu-os-cloud/global/images/ubuntu-minimal-2204-jammy-v20260622",
+                    "labels": {},
+                    "provisioned_iops": 0,
+                    "provisioned_throughput": 0,
+                    "resource_manager_tags": {},
+                    "size": 20,
+                    "storage_pool": "",
+                    "type": "pd-standard"
+                  }
+                ],
+                "kms_key_self_link": "",
+                "mode": "READ_WRITE",
+                "source": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/zones/us-central1-a/disks/tf-node-1"
+              }
+            ],
+            "can_ip_forward": false,
+            "confidential_instance_config": [],
+            "cpu_platform": "Intel Broadwell",
+            "current_status": "RUNNING",
+            "deletion_protection": false,
+            "description": "",
+            "desired_status": "RUNNING",
+            "effective_labels": {},
+            "enable_display": false,
+            "guest_accelerator": [],
+            "hostname": "",
+            "id": "projects/inlaid-particle-484210-h0/zones/us-central1-a/instances/tf-node-1",
+            "instance_id": "7936606228914267569",
+            "label_fingerprint": "42WmSpB8rSM=",
+            "labels": {},
+            "machine_type": "e2-standard-2",
+            "metadata": {
+              "ssh-keys": "dmurimi919:ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC+PQSQlINsbIbi/DiddhITevOnYWw5ttSFZz2RGYThV devops-lab\n"
+            },
+            "metadata_fingerprint": "lI7QsLJfclw=",
+            "metadata_startup_script": null,
+            "min_cpu_platform": "",
+            "name": "tf-node-1",
+            "network_interface": [
+              {
+                "access_config": [
+                  {
+                    "nat_ip": "136.114.55.85",
+                    "network_tier": "PREMIUM",
+                    "public_ptr_domain_name": ""
+                  }
+                ],
+                "alias_ip_range": [],
+                "internal_ipv6_prefix_length": 0,
+                "ipv6_access_config": [],
+                "ipv6_access_type": "",
+                "ipv6_address": "",
+                "name": "nic0",
+                "network": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/global/networks/default",
+                "network_ip": "10.128.0.9",
+                "nic_type": "",
+                "queue_count": 0,
+                "stack_type": "IPV4_ONLY",
+                "subnetwork": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/regions/us-central1/subnetworks/default",
+                "subnetwork_project": "inlaid-particle-484210-h0"
+              }
+            ],
+            "network_performance_config": [],
+            "params": [],
+            "project": "inlaid-particle-484210-h0",
+            "reservation_affinity": [],
+            "resource_policies": [],
+            "scheduling": [
+              {
+                "automatic_restart": true,
+                "instance_termination_action": "",
+                "local_ssd_recovery_timeout": [],
+                "max_run_duration": [],
+                "min_node_cpus": 0,
+                "node_affinities": [],
+                "on_host_maintenance": "MIGRATE",
+                "on_instance_stop_action": [],
+                "preemptible": false,
+                "provisioning_model": "STANDARD"
+              }
+            ],
+            "scratch_disk": [],
+            "self_link": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/zones/us-central1-a/instances/tf-node-1",
+            "service_account": [],
+            "shielded_instance_config": [
+              {
+                "enable_integrity_monitoring": true,
+                "enable_secure_boot": false,
+                "enable_vtpm": true
+              }
+            ],
+            "tags": [
+              "http-server",
+              "k3s-server",
+              "ssh-server"
+            ],
+            "tags_fingerprint": "M3FJ1XM_BW0=",
+            "terraform_labels": {},
+            "timeouts": null,
+            "zone": "us-central1-a"
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "boot_disk"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": 0,
+                  "type": "number"
+                }
+              },
+              {
+                "type": "get_attr",
+                "value": "disk_encryption_key_raw"
+              }
+            ]
+          ],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiNiJ9"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_compute_instance",
+      "name": "worker",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 6,
+          "attributes": {
+            "advanced_machine_features": [],
+            "allow_stopping_for_update": true,
+            "attached_disk": [],
+            "boot_disk": [
+              {
+                "auto_delete": true,
+                "device_name": "persistent-disk-0",
+                "disk_encryption_key_raw": "",
+                "disk_encryption_key_sha256": "",
+                "initialize_params": [
+                  {
+                    "enable_confidential_compute": false,
+                    "image": "https://www.googleapis.com/compute/v1/projects/ubuntu-os-cloud/global/images/ubuntu-minimal-2204-jammy-v20260622",
+                    "labels": {},
+                    "provisioned_iops": 0,
+                    "provisioned_throughput": 0,
+                    "resource_manager_tags": {},
+                    "size": 20,
+                    "storage_pool": "",
+                    "type": "pd-standard"
+                  }
+                ],
+                "kms_key_self_link": "",
+                "mode": "READ_WRITE",
+                "source": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/zones/us-central1-a/disks/tf-node-2"
+              }
+            ],
+            "can_ip_forward": false,
+            "confidential_instance_config": [],
+            "cpu_platform": "Intel Broadwell",
+            "current_status": "RUNNING",
+            "deletion_protection": false,
+            "description": "",
+            "desired_status": "RUNNING",
+            "effective_labels": {},
+            "enable_display": false,
+            "guest_accelerator": [],
+            "hostname": "",
+            "id": "projects/inlaid-particle-484210-h0/zones/us-central1-a/instances/tf-node-2",
+            "instance_id": "9073746619221304755",
+            "label_fingerprint": "42WmSpB8rSM=",
+            "labels": {},
+            "machine_type": "e2-standard-2",
+            "metadata": {
+              "ssh-keys": "dmurimi919:ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC+PQSQlINsbIbi/DiddhITevOnYWw5ttSFZz2RGYThV devops-lab\n"
+            },
+            "metadata_fingerprint": "lI7QsLJfclw=",
+            "metadata_startup_script": null,
+            "min_cpu_platform": "",
+            "name": "tf-node-2",
+            "network_interface": [
+              {
+                "access_config": [
+                  {
+                    "nat_ip": "35.224.198.33",
+                    "network_tier": "PREMIUM",
+                    "public_ptr_domain_name": ""
+                  }
+                ],
+                "alias_ip_range": [],
+                "internal_ipv6_prefix_length": 0,
+                "ipv6_access_config": [],
+                "ipv6_access_type": "",
+                "ipv6_address": "",
+                "name": "nic0",
+                "network": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/global/networks/default",
+                "network_ip": "10.128.0.8",
+                "nic_type": "",
+                "queue_count": 0,
+                "stack_type": "IPV4_ONLY",
+                "subnetwork": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/regions/us-central1/subnetworks/default",
+                "subnetwork_project": "inlaid-particle-484210-h0"
+              }
+            ],
+            "network_performance_config": [],
+            "params": [],
+            "project": "inlaid-particle-484210-h0",
+            "reservation_affinity": [],
+            "resource_policies": [],
+            "scheduling": [
+              {
+                "automatic_restart": true,
+                "instance_termination_action": "",
+                "local_ssd_recovery_timeout": [],
+                "max_run_duration": [],
+                "min_node_cpus": 0,
+                "node_affinities": [],
+                "on_host_maintenance": "MIGRATE",
+                "on_instance_stop_action": [],
+                "preemptible": false,
+                "provisioning_model": "STANDARD"
+              }
+            ],
+            "scratch_disk": [],
+            "self_link": "https://www.googleapis.com/compute/v1/projects/inlaid-particle-484210-h0/zones/us-central1-a/instances/tf-node-2",
+            "service_account": [],
+            "shielded_instance_config": [
+              {
+                "enable_integrity_monitoring": true,
+                "enable_secure_boot": false,
+                "enable_vtpm": true
+              }
+            ],
+            "tags": [
+              "ssh-server"
+            ],
+            "tags_fingerprint": "C1rDAq8yb_M=",
+            "terraform_labels": {},
+            "timeouts": null,
+            "zone": "us-central1-a"
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "boot_disk"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": 0,
+                  "type": "number"
+                }
+              },
+              {
+                "type": "get_attr",
+                "value": "disk_encryption_key_raw"
+              }
+            ]
+          ],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiNiJ9"
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}

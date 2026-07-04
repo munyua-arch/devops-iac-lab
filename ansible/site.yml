@@ -1,10 +1,11 @@
 ---
 - name: Configure webservers
-  hosts: webservers
+  hosts: all
   become: true
 
   roles:
     - nginx
-    - fail2ban
+   # - fail2ban
     - certbot
     - docker
+    - { role: k3s, tags: k3s }

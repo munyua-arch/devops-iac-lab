@@ -1,0 +1,18 @@
+---
+
+- name: Check if node already joined
+  stat:
+    path: /etc/kubernetes/kubelet.conf
+  register: kubelet_conf
+
+- name: Read join command from local file
+  local_action:
+    module: slurp
+    src: /tmp/k8s_join_command
+  register: join_command_file
+  become: false
+  when: not kubelet_conf.stat.exists
+
+- name: Join the cluster
+  shell: "{{ join_command_file.content | b64decode }}"
+  when: not kubelet_conf.stat.exists

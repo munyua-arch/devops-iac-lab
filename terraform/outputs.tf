@@ -1,9 +1,7 @@
-output "instance_ips" {
-  description = "Public IPs of created instances"
-  value       = [for instance in google_compute_instance.vm : instance.network_interface[0].access_config[0].nat_ip]
+output "control_plane_ip" {
+  value = google_compute_instance.control_plane.network_interface[0].access_config[0].nat_ip
 }
 
-output "instance_names" {
-  description = "Names of created instances"
-  value       = [for instance in google_compute_instance.vm : instance.name]
+output "worker_ip" {
+  value = google_compute_instance.worker.network_interface[0].access_config[0].nat_ip
 }

@@ -1,7 +1,7 @@
 variable "project_id" {
   description = "GCP Project ID"
   type        = string
-  default     = "inlaid-particle-484210-h0"
+  default     = "devops-sre-501113"
 }
 
 variable "region" {
@@ -19,13 +19,13 @@ variable "zone" {
 variable "machine_type" {
   description = "VM machine type"
   type        = string
-  default     = "e2-micro"
+  default     = "e2-standard-2"
 }
 
 variable "ssh_user" {
   description = "SSH username"
   type        = string
-  default     = "dmurimi919"
+  default     = "afronovaautomations"
 }
 
 variable "ssh_pub_key_path" {
